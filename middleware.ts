@@ -14,6 +14,9 @@ function analistaReadable(pathname: string) {
 // Marketing, analista e papel trocado caem em "Acesso negado" (403). A liberação do vendedor (soft launch) é checada no servidor.
 const CONTRATOS = /^\/(admin|vendedor)\/contratos(\/|$)/;
 
+// Divulgação: cada papel só na própria área (gestão = admin e marketing; leitura = vendedor e analista).
+const DIVULGACAO = /^\/(admin|vendedor|marketing|analista)\/divulgacao(\/|$)/;
+
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -77,6 +80,15 @@ export async function middleware(request: NextRequest) {
   if (profile.role === "financeiro") return naAreaFinanceiro ? response : negar();
   if (naAreaFinanceiro && profile.role !== "admin") return negar();
   if (naAreaFinanceiro) return response;
+
+  const divulgacao = DIVULGACAO.exec(pathname);
+  if (divulgacao) {
+    const area = divulgacao[1];
+    if (profile.role === area) return response;
+    // admin e marketing: link da área do outro leva à própria tela de gestão
+    const gestor = (r: string) => r === "admin" || r === "marketing";
+    return gestor(profile.role) && gestor(area) ? redirectTo(pathname.replace(`/${area}/`, `/${profile.role}/`)) : negar();
+  }
 
   if (CONTRATOS.test(pathname)) {
     const permitido =
