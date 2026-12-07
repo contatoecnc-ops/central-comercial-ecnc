@@ -9,6 +9,7 @@ export function CategoryFilter({
   extraParams,
   param = "categoria",
   valueMap,
+  allLabel = "Todas",
 }: {
   categories: string[];
   active?: string;
@@ -17,6 +18,8 @@ export function CategoryFilter({
   param?: string;
   /** rótulo exibido → valor na query string (padrão: o próprio rótulo) */
   valueMap?: Record<string, string>;
+  /** rótulo do primeiro botão (sem o parâmetro na query) */
+  allLabel?: string;
 }) {
   const href = (value?: string) => {
     const qs = new URLSearchParams();
@@ -44,7 +47,7 @@ export function CategoryFilter({
 
   return (
     <div className="flex flex-wrap gap-2">
-      {item("Todas")}
+      {item(allLabel)}
       {categories.map((c) => item(c, c))}
     </div>
   );

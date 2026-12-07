@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { FileText, Film, Image as ImageIcon, Link2, UploadCloud, X } from "lucide-react";
+import { useState } from "react";
+import { FileText, Film, Image as ImageIcon, Link2, X } from "lucide-react";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { Dropzone } from "@/components/Dropzone";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/form";
 import { fmtSize } from "@/lib/manual-files";
@@ -100,8 +100,6 @@ export function ContentFilesPicker({
   /** conteúdo veio de solicitação: avisa que o tipo Final é entregue ao vendedor */
   warnFinal?: boolean;
 }) {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [dragging, setDragging] = useState(false);
   const [link, setLink] = useState("");
   const [linkName, setLinkName] = useState("");
 
@@ -158,42 +156,12 @@ export function ContentFilesPicker({
 
   return (
     <div className="space-y-3">
-      <div
-        onDragOver={(e) => {
-          e.preventDefault();
-          if (!disabled) setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setDragging(false);
-          if (!disabled) addFiles(e.dataTransfer.files);
-        }}
-        onClick={() => !disabled && inputRef.current?.click()}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && !disabled && inputRef.current?.click()}
-        className={cn(
-          "flex cursor-pointer flex-col items-center gap-1 rounded-lg border-2 border-dashed px-4 py-6 text-center text-sm text-muted transition-colors",
-          dragging ? "border-brand bg-brand/5" : "border-border hover:border-white/30",
-          disabled && "pointer-events-none opacity-50"
-        )}
-      >
-        <UploadCloud size={22} />
-        <span>Arraste arquivos aqui ou clique para escolher</span>
-        <span className="text-xs text-muted/70">PNG, JPG, WEBP, GIF, MP4, MOV, WEBM, PDF ou DOCX · até 50 MB cada</span>
-        <input
-          ref={inputRef}
-          type="file"
-          multiple
-          accept={CONTENT_ACCEPT}
-          className="hidden"
-          onChange={(e) => {
-            if (e.target.files) addFiles(e.target.files);
-            e.target.value = "";
-          }}
-        />
-      </div>
+      <Dropzone
+        accept={CONTENT_ACCEPT}
+        hint="PNG, JPG, WEBP, GIF, MP4, MOV, WEBM, PDF ou DOCX · até 50 MB cada"
+        disabled={disabled}
+        onFiles={addFiles}
+      />
 
       <div className="flex flex-wrap gap-2">
         <Input placeholder="Adicionar link (Drive/YouTube): https://..." value={link} onChange={(e) => setLink(e.target.value)} className="min-w-[220px] flex-1" disabled={disabled} />

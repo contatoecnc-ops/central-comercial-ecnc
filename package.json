@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "test:sales": "tsx scripts/test-workbook.ts",
+    "test:divulgacao": "node --import tsx --test lib/divulgacao/regras.test.ts",
     "test:analise": "node --import tsx --test lib/analise-credito/regras.test.ts",
     "test:whatsapp": "node --import tsx --test lib/contratos/assinatura-whatsapp.test.ts",
     "chat:contratos": "tsx scripts/chat-contratos.ts",

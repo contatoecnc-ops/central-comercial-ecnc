@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, Cpu, Megaphone } from "lucide-react";
+import { BookOpen, Cpu, Megaphone, Share2 } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { Card } from "@/components/ui/card";
 import { ContentSummary } from "@/components/ContentSummary";
@@ -10,6 +10,7 @@ export default async function MarketingDashboard() {
   const shortcuts = [
     { href: "/admin/catalogo", label: "Catálogo", hint: "Produtos, fotos e vídeos", icon: Cpu },
     { href: "/admin/manuais", label: "Manuais", hint: "Links e dicas em texto", icon: BookOpen },
+    { href: "/marketing/divulgacao", label: "Divulgação", hint: "Campanhas e materiais para os vendedores", icon: Share2 },
     { href: "/admin/conteudo", label: "Conteúdo", hint: "Pedidos, aprovações e calendário", icon: Megaphone },
   ];
   return (

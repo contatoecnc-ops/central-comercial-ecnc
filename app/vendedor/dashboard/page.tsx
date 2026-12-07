@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
+import { CartaoDivulgacao } from "@/components/divulgacao/Leitor";
 import { RemindersCard } from "@/components/RemindersCard";
 import { SalesCard } from "@/components/SalesCard";
 import { StatTile } from "@/components/StatTile";
@@ -50,6 +51,8 @@ export default async function VendedorDashboard() {
         <StatTile label="Próximas do vencimento" value={soon.length} tone="warn" />
         <StatTile label="Concluídas" value={done.length} tone="ok" />
       </div>
+
+      <CartaoDivulgacao />
 
       <div className="mt-10">
         <SalesCard rows={sales} />
